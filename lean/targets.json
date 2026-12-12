@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001900-1A58-RootedSpanningTreeSpanForTwoPinnedEdges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each root $x\\in X$, let $\\mathcal{T}_x$ be the set of directed spanning trees whose arcs point along the unique paths toward $x$. For each pair $s=(s_1,s_2)\\in\\{0,+,-\\}^2$, let $\\mathcal{T}_x(s)$ consist of those trees satisfying both pin conditions. For pin $i$, state $0$ means neither arc is present, state $+$ means only its reference arc is present, and state $-$ means only its reverse arc is present. Define the nine-coordinate vector $\\boldsymbol{\\tau}_x$ by\n$$\n\\boldsymbol{\\tau}_x(s)=\\sum_{T\\in\\mathcal{T}_x(s)}\\prod_{(u,v)\\in T}r(u,v).\n$$\n\nWhat is the real dimension of the span of these vectors as $x$ ranges over all vertices? Is the authors’ proposed value always valid under the stated assumptions?\n$$\n\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\boldsymbol{\\tau}_x:x\\in X\\}=3.\n$$\n\nGive a proof for all admissible graphs, rate assignments and choices of pins, or an admissible counterexample to the proposed equality.",
+          "title": "Dimension of rooted spanning-tree vectors for two pinned reversible edges",
+          "value": "The proposed dimension would bound the number of independent root vectors uniformly over all positive rate choices on the graph, including sparse directed graphs and commensurable rates."
+        },
+        "zh": {
+          "statement": "对于每个根 $x\\in X$，令 $\\mathcal{T}_x$ 为所有以 $x$ 为根的有向生成树的集合，树中的弧沿唯一的路径指向根。对于每组状态 $s=(s_1,s_2)\\in\\{0,+,-\\}^2$，令 $\\mathcal{T}_x(s)$ 为同时满足两条指定边状态的树。对第 $i$ 条指定边，状态 $0$ 表示两个方向的弧均缺席，状态 $+$ 表示仅含参考方向的弧，状态 $-$ 表示仅含反向弧。定义九坐标向量 $\\boldsymbol{\\tau}_x$ 如下：\n$$\n\\boldsymbol{\\tau}_x(s)=\\sum_{T\\in\\mathcal{T}_x(s)}\\prod_{(u,v)\\in T}r(u,v).\n$$\n\n当根 $x$ 遍历全部顶点时，这些向量在实数域上张成的空间维数是多少？在所列假设下，原作者提出的维数是否总成立？\n$$\n\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\boldsymbol{\\tau}_x:x\\in X\\}=3.\n$$\n\n请给出覆盖全部允许的图、速率和指定边的证明，或给出满足这些假设且否证该等式的反例。",
+          "title": "固定两条可逆边时有根生成树向量的张成维数",
+          "value": "若所猜想的维数成立，有根生成树向量张成空间的维数便对图上的所有正速率赋值保持一致，包括稀疏有向图和速率公度的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Polettini",
+          "Pedro E. Harunari",
+          "Sara Dal Cengio",
+          "Vivien Lecomte"
+        ],
+        "locator": "Section Three, subsection One, pages thirteen through sixteen. The opening paragraphs give the assumptions, the paragraph after Equation Twenty-Eight poses the dimension question, and the paragraph after Equation Thirty-Seven discusses the additional assumptions and the evidence for dimension three.",
+        "path": "README.md",
+        "prior_credit": "Polettini, Harunari, Dal Cengio and Lecomte introduced the conditioned tree polynomials and posed the two-edge question. They gave a lower-bound argument using a determinant. Their argument for the upper bound uses technical assumptions and numerical checks, and the preprint explicitly leaves the complete proof unfinished.",
+        "revision": "33fbcf57a45f37341aea7ac5d999ac3a8e8ae0b7",
+        "sha256": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86"
+      },
+      "state": "preparing",
+      "target_digest": "217ddc5771ada2a515d3064524f17b60ae163c063f7a00a80e3e9cb894e74f9d"
+    }
+  }
 }
