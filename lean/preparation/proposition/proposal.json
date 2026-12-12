@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(X,E)$ be any finite strongly connected directed graph with $|X|\\ge 9$. Each arc $(u,v)\\in E$ has a positive real rate $r(u,v)$, and absent arcs have rate zero.",
+      "id": "graph-and-rates",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (rates : Fin N → Fin N → ℝ) (pins : Fin 2 → Fin N × Fin N),\n    let irreducible (weights : Fin N → Fin N → ℝ) : Prop :=\n      ∀ a b, Relation.ReflTransGen (fun u v => 0 < weights u v) a b\n    let deletedRates : Fin N → Fin N → ℝ :=\n      fun a b => if ∃ i : Fin 2, pins i = (a, b) ∨ pins i = (b, a) then 0 else rates a b\n    9 ≤ N →\n    (∀ a b, 0 ≤ rates a b) →\n    irreducible rates →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose any two distinct unordered edges $\\{a_1,b_1\\}$ and $\\{a_2,b_2\\}$ with $a_i\\ne b_i$ and with positive rates in both directions. They may share a vertex. For each pin $i$, take $a_i\\to b_i$ as its reference arc and $b_i\\to a_i$ as its reverse.",
+      "id": "reversible-pins",
+      "lean_fragment": "    (∀ i, (pins i).1 ≠ (pins i).2 ∧\n      0 < rates (pins i).1 (pins i).2 ∧ 0 < rates (pins i).2 (pins i).1) →\n    Function.Injective (fun i => Sym2.mk (pins i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The directed graph obtained by deleting both orientations of both pins is still strongly connected. The graph may be incomplete, and the positive rates may be commensurable.",
+      "id": "deletion-scope",
+      "lean_fragment": "    let irreducible (weights : Fin N → Fin N → ℝ) : Prop :=\n      ∀ a b, Relation.ReflTransGen (fun u v => 0 < weights u v) a b\n    let deletedRates : Fin N → Fin N → ℝ :=\n      fun a b => if ∃ i : Fin 2, pins i = (a, b) ∨ pins i = (b, a) then 0 else rates a b\n    9 ≤ N →\n    (∀ a b, 0 ≤ rates a b) →\n    irreducible rates →\n    (∀ i, (pins i).1 ≠ (pins i).2 ∧\n      0 < rates (pins i).1 (pins i).2 ∧ 0 < rates (pins i).2 (pins i).1) →\n    Function.Injective (fun i => Sym2.mk (pins i)) →\n    irreducible deletedRates →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each root $x\\in X$, let $\\mathcal{T}_x$ be the set of directed spanning trees whose arcs point along the unique paths toward $x$.",
+      "id": "rooted-trees",
+      "lean_fragment": "    let isTree (root : Fin N) (parent : Fin N → Fin N) : Prop :=\n      parent root = root ∧\n        (∀ v, v ≠ root → 0 < rates v (parent v)) ∧\n        ∀ v, ∃ k, parent^[k] v = root\n    let contains (root : Fin N) (parent : Fin N → Fin N) (u v : Fin N) : Prop :=\n      u ≠ root ∧ parent u = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair $s=(s_1,s_2)\\in\\{0,+,-\\}^2$, let $\\mathcal{T}_x(s)$ consist of those trees satisfying both pin conditions. For pin $i$, state $0$ means neither arc is present, state $+$ means only its reference arc is present, and state $-$ means only its reverse arc is present. Define the nine-coordinate vector $\\boldsymbol{\\tau}_x$ by",
+      "id": "pin-statuses",
+      "lean_fragment": "    let hasStatus (root : Fin N) (parent : Fin N → Fin N) (i : Fin 2)\n        (status : Option Bool) : Prop :=\n      let forward := contains root parent (pins i).1 (pins i).2\n      let backward := contains root parent (pins i).2 (pins i).1\n      match status with\n      | none => ¬ forward ∧ ¬ backward\n      | some true => forward ∧ ¬ backward\n      | some false => backward ∧ ¬ forward\n    let tau (root : Fin N) (status : Fin 2 → Option Bool) : ℝ :=\n      ∑ parent ∈ Finset.univ.filter (fun parent : Fin N → Fin N =>\n          isTree root parent ∧ ∀ i, hasStatus root parent i (status i)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\boldsymbol{\\tau}_x(s)=\\sum_{T\\in\\mathcal{T}_x(s)}\\prod_{(u,v)\\in T}r(u,v).\n$$",
+      "id": "weighted-coordinates",
+      "lean_fragment": "    let tau (root : Fin N) (status : Fin 2 → Option Bool) : ℝ :=\n      ∑ parent ∈ Finset.univ.filter (fun parent : Fin N → Fin N =>\n          isTree root parent ∧ ∀ i, hasStatus root parent i (status i)),\n        ∏ v ∈ Finset.univ.erase root, rates v (parent v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What is the real dimension of the span of these vectors as $x$ ranges over all vertices? Is the authors’ proposed value always valid under the stated assumptions?\n$$\n\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\boldsymbol{\\tau}_x:x\\in X\\}=3.\n$$\n\nGive a proof for all admissible graphs, rate assignments and choices of pins, or an admissible counterexample to the proposed equality.",
+      "id": "span-dimension",
+      "lean_fragment": "    Module.finrank ℝ (Submodule.span ℝ (Set.range tau)) = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33fbcf57a45f37341aea7ac5d999ac3a8e8ae0b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes strongly connected weighted digraphs and the graph after deleting both orientations of both pins. It represents directed spanning trees by their parent maps and gives the proposed dimension as an equality for the span over all roots.",
+      "credit": "Matteo Polettini, Pedro E. Harunari, Sara Dal Cengio and Vivien Lecomte posed the two-edge question in the first version of their preprint. They defined the conditioned tree polynomials, presented a determinant argument for a lower bound, and reported numerical evidence for the proposed dimension. The manuscript leaves a complete proof open.",
+      "motivation": "Conditioning on two reversible edges gives nine weighted tree coordinates for every root. The question asks whether their real span always has dimension three, including for sparse directed graphs and commensurable rates.",
+      "statement": "For each root $x\\in X$, let $\\mathcal{T}_x$ be the set of directed spanning trees whose arcs point along the unique paths toward $x$. For each pair $s=(s_1,s_2)\\in\\{0,+,-\\}^2$, let $\\mathcal{T}_x(s)$ consist of those trees satisfying both pin conditions. For pin $i$, state $0$ means neither arc is present, state $+$ means only its reference arc is present, and state $-$ means only its reverse arc is present. Define the nine-coordinate vector $\\boldsymbol{\\tau}_x$ by\n$$\n\\boldsymbol{\\tau}_x(s)=\\sum_{T\\in\\mathcal{T}_x(s)}\\prod_{(u,v)\\in T}r(u,v).\n$$\n\nWhat is the real dimension of the span of these vectors as $x$ ranges over all vertices? Is the authors’ proposed value always valid under the stated assumptions?\n$$\n\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\boldsymbol{\\tau}_x:x\\in X\\}=3.\n$$\n\nGive a proof for all admissible graphs, rate assignments and choices of pins, or an admissible counterexample to the proposed equality.",
+      "title": "Dimension of rooted spanning-tree vectors for two pinned reversible edges"
+    },
+    "zh": {
+      "contribution": "形式化陈述编码强连通的加权有向图，并要求删除两条指定边的双向弧后仍强连通。用父映射表示有向生成树，把作者提出的维数写成关于全部根向量的张成空间的等式。",
+      "credit": "Matteo Polettini、Pedro E. Harunari、Sara Dal Cengio 和 Vivien Lecomte 在第一版预印本中提出两边问题。他们定义条件树多项式，给出行列式下界论证，并报告支持候选维数的数值证据。完整证明仍待给出。",
+      "motivation": "固定两条可逆边后，每个根对应九个条件树权重坐标。问题是这些向量的实线性张成空间是否始终为三维，涵盖稀疏有向图与速率公度的情形。",
+      "statement": "对于每个根 $x\\in X$，令 $\\mathcal{T}_x$ 为所有以 $x$ 为根的有向生成树的集合，树中的弧沿唯一的路径指向根。对于每组状态 $s=(s_1,s_2)\\in\\{0,+,-\\}^2$，令 $\\mathcal{T}_x(s)$ 为同时满足两条指定边状态的树。对第 $i$ 条指定边，状态 $0$ 表示两个方向的弧均缺席，状态 $+$ 表示仅含参考方向的弧，状态 $-$ 表示仅含反向弧。定义九坐标向量 $\\boldsymbol{\\tau}_x$ 如下：\n$$\n\\boldsymbol{\\tau}_x(s)=\\sum_{T\\in\\mathcal{T}_x(s)}\\prod_{(u,v)\\in T}r(u,v).\n$$\n\n当根 $x$ 遍历全部顶点时，这些向量在实数域上张成的空间维数是多少？在所列假设下，原作者提出的维数是否总成立？\n$$\n\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{\\boldsymbol{\\tau}_x:x\\in X\\}=3.\n$$\n\n请给出覆盖全部允许的图、速率和指定边的证明，或给出满足这些假设且否证该等式的反例。",
+      "title": "固定两条可逆边时有根生成树向量的张成维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001900-1A58-RootedSpanningTreeSpanForTwoPinnedEdges",
+  "review_scope": {
+    "boundary_cases": "Nine vertices are allowed. Pins may share an endpoint, rates may be commensurable, and the support may be sparse. A joint state with no admissible tree contributes a zero coordinate.",
+    "correspondence": {
+      "conclusion": "For every admissible input, the real span of the nine-coordinate vectors indexed by all vertices has dimension exactly three.",
+      "correspondence": "The positive support of the real rate matrix determines the digraph. The rooted parent map gives one outgoing tree arc per non-root vertex, pin states select the matching maps, and the product over non-root vertices is the original tree weight.",
+      "definitions": "Section Two, subsection One and Definition One specify orientation toward the root and conditioned sums of products of arc rates. Equation Twenty-Eight enumerates the nine choices obtained from the two pins.",
+      "hypotheses": "Quantification covers finite strongly connected directed positive-rate supports with at least nine vertices, two distinct reversible unordered edges, and strong connectivity after both directions of both pins are deleted.",
+      "reviewer": "site-review-pSj_0MRVPURrGy8vzJTojntVDYmKNwToZ4gsDI7aAig",
+      "scope": "This is the separate two-pin dimension question with the proposed technical restrictions lifted. The fixed source version gives numerical evidence and leaves a complete proof open.",
+      "source_statement": "Section Three, subsection One of the first arXiv version states the two-pin question immediately after Equation Twenty-Eight. Its opening sets the graph assumptions, and the paragraph following Equation Thirty-Seven proposes dimension three and discusses the technical assumptions."
+    },
+    "dependencies": "The target uses Mathlib for finite sums and products, reachability, unordered pairs, submodules and dimension. The correspondence uses the original paper definitions and the dimension question.",
+    "domains": "The vertex set is a finite type with at least nine elements. Rates are nonnegative reals on ordered pairs, and the vectors are real functions on the nine joint pin states.",
+    "nonvacuity": "A directed cycle on nine vertices, with two additional bidirectional chords from one vertex and unit arc rates, meets the hypotheses. Deleting the chords preserves the cycle, so rooted trees already exist in the coordinate with both pins absent.",
+    "preparer": "site-publication-33fbcf57a45f37341aea7ac5d999ac3a8e8ae0b7",
+    "reviewer": "site-review-pSj_0MRVPURrGy8vzJTojntVDYmKNwToZ4gsDI7aAig",
+    "source_sha256": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86",
+    "target_digest": "217ddc5771ada2a515d3064524f17b60ae163c063f7a00a80e3e9cb894e74f9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Polettini",
+      "Pedro E. Harunari",
+      "Sara Dal Cengio",
+      "Vivien Lecomte"
+    ],
+    "locator": "Section Three, subsection One, pages thirteen through sixteen. The opening paragraphs give the assumptions, the paragraph after Equation Twenty-Eight poses the dimension question, and the paragraph after Equation Thirty-Seven discusses the additional assumptions and the evidence for dimension three.",
+    "path": "README.md",
+    "prior_credit": "Polettini, Harunari, Dal Cengio and Lecomte introduced the conditioned tree polynomials and posed the two-edge question. They gave a lower-bound argument using a determinant. Their argument for the upper bound uses technical assumptions and numerical checks, and the preprint explicitly leaves the complete proof unfinished.",
+    "revision": "33fbcf57a45f37341aea7ac5d999ac3a8e8ae0b7",
+    "sha256": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86"
+  },
+  "source_digest": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86",
+  "sources": {
+    "README.md": {
+      "sha256": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (rates : Fin N → Fin N → ℝ) (pins : Fin 2 → Fin N × Fin N),\n    let irreducible (weights : Fin N → Fin N → ℝ) : Prop :=\n      ∀ a b, Relation.ReflTransGen (fun u v => 0 < weights u v) a b\n    let deletedRates : Fin N → Fin N → ℝ :=\n      fun a b => if ∃ i : Fin 2, pins i = (a, b) ∨ pins i = (b, a) then 0 else rates a b\n    9 ≤ N →\n    (∀ a b, 0 ≤ rates a b) →\n    irreducible rates →\n    (∀ i, (pins i).1 ≠ (pins i).2 ∧\n      0 < rates (pins i).1 (pins i).2 ∧ 0 < rates (pins i).2 (pins i).1) →\n    Function.Injective (fun i => Sym2.mk (pins i)) →\n    irreducible deletedRates →\n    let isTree (root : Fin N) (parent : Fin N → Fin N) : Prop :=\n      parent root = root ∧\n        (∀ v, v ≠ root → 0 < rates v (parent v)) ∧\n        ∀ v, ∃ k, parent^[k] v = root\n    let contains (root : Fin N) (parent : Fin N → Fin N) (u v : Fin N) : Prop :=\n      u ≠ root ∧ parent u = v\n    let hasStatus (root : Fin N) (parent : Fin N → Fin N) (i : Fin 2)\n        (status : Option Bool) : Prop :=\n      let forward := contains root parent (pins i).1 (pins i).2\n      let backward := contains root parent (pins i).2 (pins i).1\n      match status with\n      | none => ¬ forward ∧ ¬ backward\n      | some true => forward ∧ ¬ backward\n      | some false => backward ∧ ¬ forward\n    let tau (root : Fin N) (status : Fin 2 → Option Bool) : ℝ :=\n      ∑ parent ∈ Finset.univ.filter (fun parent : Fin N → Fin N =>\n          isTree root parent ∧ ∀ i, hasStatus root parent i (status i)),\n        ∏ v ∈ Finset.univ.erase root, rates v (parent v)\n    Module.finrank ℝ (Submodule.span ℝ (Set.range tau)) = 3\n",
+    "state": "preparing",
+    "target_digest": "217ddc5771ada2a515d3064524f17b60ae163c063f7a00a80e3e9cb894e74f9d"
+  },
+  "target_id": "proposition"
+}

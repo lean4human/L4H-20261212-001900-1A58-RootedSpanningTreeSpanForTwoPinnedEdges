@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At nine vertices the size hypothesis applies. Zero matrix entries encode missing arcs while positive entries carry the weights.",
+      "clause": "graph-and-rates",
+      "conclusion": "The dimension assertion concerns all graphs and rate assignments obeying the size bound and reachability requirements.",
+      "definitions": "The directed edge set is the positive support of the matrix. Reflexive transitive closure of the positive-rate relation represents directed reachability.",
+      "dependencies": "Reachability is represented by the Mathlib closure relation on an ordered pair of vertices. No stochastic normalization enters the rate matrix.",
+      "hypotheses": "The vertex threshold is inclusive, all rates are nonnegative, and every ordered pair of vertices is reachable in the original support.",
+      "nonvacuity": "The directed unit-rate cycle on nine vertices with two bidirectional chords is a concrete admissible weighted graph.",
+      "quantifiers": "The universal binders range over each natural vertex count, each real rate matrix and each ordered list of two candidate pins.",
+      "scope_and_credit": "Section Two, subsection One gives the weighted digraph and irreducibility conventions. The opening of Section Three, subsection One supplies the threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edges can share one endpoint. Reversing the presentation of a single unordered edge would duplicate that edge and is excluded as a choice of two pins.",
+      "clause": "reversible-pins",
+      "conclusion": "The rank assertion must hold for every admissible choice of two pins and every choice of their reference orientations.",
+      "definitions": "The symmetric pair identifies the unordered edge independently of orientation. The first and second projections give the endpoints.",
+      "dependencies": "The unordered pair representation enforces edge identity. The original ordered pair is retained for the forward and reverse tree tests.",
+      "hypotheses": "Each edge has two different endpoints and positive rates in both directions, and injectivity on unordered pairs makes the chosen edges distinct.",
+      "nonvacuity": "On a nine-vertex directed cycle, add both orientations of the chords from vertex zero to vertices two and three. They are distinct reversible edges with a shared endpoint.",
+      "quantifiers": "The two pins are arbitrary. The first endpoint of each ordered representation selects its reference direction.",
+      "scope_and_credit": "The four paper authors require two positive rates for each pin and name a reference orientation. Section Three, subsection One imposes no vertex-disjointness requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shared-endpoint chords still account for four distinct arcs. Graphs that lose directed reachability after deletion fall outside the hypotheses.",
+      "clause": "deletion-scope",
+      "conclusion": "The equality is required throughout the deletion-connected domain, including graphs with missing arcs and repeated positive rates.",
+      "definitions": "The deletion replaces selected ordered pairs and their reversals by zero. It retains all remaining matrix entries.",
+      "dependencies": "The paper sets irreducibility for directed graphs in Section Two, subsection One. This convention interprets connectivity in the opening paragraph of the two-pin question.",
+      "hypotheses": "The surviving support must be strongly connected. The allowed support and rates may be sparse and commensurable, respectively.",
+      "nonvacuity": "The directed cycle survives after deleting the two added bidirectional chords, and assigning unit rates places the example in the commensurable case.",
+      "quantifiers": "The connectivity test checks reachability for every ordered vertex pair in the same graph after deletion of both orientations of both chosen edges.",
+      "scope_and_credit": "The original authors conjecture that their technical assumptions can be lifted. The paragraph following Equation Thirty-Seven identifies completeness and mutual incommensurability as technical assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root has no outgoing tree arc. A non-root self-loop or a directed cycle away from the root would prevent iteration from reaching the root.",
+      "clause": "rooted-trees",
+      "conclusion": "These conditions encode directed spanning trees oriented along the unique paths to the chosen root.",
+      "definitions": "The root is fixed by the map. Each other vertex has one positive-rate arc to its parent, and iterating the parent map reaches the root.",
+      "dependencies": "Finite iteration gives the graph path property. The arc-membership test checks the tree arc determined by the parent map.",
+      "hypotheses": "Each tree arc belongs to the original positive-rate support. The choice of root and parent map is evaluated before applying the pin conditions.",
+      "nonvacuity": "For any root, one may select for each other vertex a successor along a shortest path to it in the surviving support. The distances decrease along these selected arcs.",
+      "quantifiers": "For each vertex taken as root, the definition ranges over all parent maps on the finite vertex type.",
+      "scope_and_credit": "Section Two, subsection One on page six defines trees with their arcs directed toward the root. The parent map records that same direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state can force incompatible arcs, for example two different arcs leaving a shared endpoint. Such a state is still a coordinate and its tree filter is empty.",
+      "clause": "pin-statuses",
+      "conclusion": "The two independent three-element sets of state labels give the nine coordinates in Equation Twenty-Eight.",
+      "definitions": "The absent option excludes both directions. The true option admits only the reference arc, and the false option admits only the reverse arc.",
+      "dependencies": "The arc tests use the original ordered endpoint pairs. The status function uses the two indices and the three inhabitants of the optional Boolean type.",
+      "hypotheses": "The pin endpoints are distinct and the parent map represents a tree, so a tree cannot contain both orientations of a pin.",
+      "nonvacuity": "The state with both pins absent has at least one tree for each root, since the support after deletion is strongly connected.",
+      "quantifiers": "For each root and each assignment of two local states, the filter requires agreement at both pins.",
+      "scope_and_credit": "The four authors list all nine cases in Equation Twenty-Eight on page fourteen, and explain the exclusion of a tree containing both orientations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty tree class has sum zero. When an orientation is mandatory, its positive rate remains a factor of each matching tree product.",
+      "clause": "weighted-coordinates",
+      "conclusion": "Each coordinate matches the conditioned tree polynomial in Equation Seven with the forbidden and mandatory arcs selected by the two states.",
+      "definitions": "For each parent map there is one rate factor for each directed tree arc. The coordinate sums these products with the forced arc rates included.",
+      "dependencies": "Finite filtering and multiplication implement the sum and product in Definition One. Equation Eight records the separate rescaled polynomial.",
+      "hypotheses": "The filter imposes the original graph tree conditions and the chosen status for both pins. All selected arc rates are positive real numbers.",
+      "nonvacuity": "In the nine-vertex cycle example, fixing both pins absent leaves the rooted cycle path obtained by dropping the outgoing arc of the root, of weight one.",
+      "quantifiers": "The sum is over every admissible parent map for the specified root and state, and the product runs over each non-root vertex.",
+      "scope_and_credit": "Use Definition One and Equation Twenty-Eight from the original authors. Reindexing the nine coordinates by pairs of statuses preserves the span dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All roots contribute, even if individual coordinate values are zero or different roots yield the same vector.",
+      "clause": "span-dimension",
+      "conclusion": "The conclusion is equality to three. A proof of the target establishes the universal equality, and a single admissible instance of a different dimension suffices for a disproof.",
+      "definitions": "The span is the real submodule generated by the range of the rooted vector map. Its finite dimension is computed in the nine-coordinate real function space.",
+      "dependencies": "The dimension uses the Mathlib real submodule span of the range of the vector map, independent of the coordinate ordering.",
+      "hypotheses": "All graph, pin and deletion assumptions precede the equality. Completeness and mutual incommensurability are among the proposed dispensable technical assumptions.",
+      "nonvacuity": "The nine-vertex directed cycle with two reversible chords witnesses the hypotheses. All roots have a positive both-absent entry, whose existence follows from reachability after deletion.",
+      "quantifiers": "The theorem body asserts an equality for each fixed admissible graph, rate matrix and pin choice. Its range takes the root over the whole vertex type.",
+      "scope_and_credit": "The paragraph after Equation Twenty-Eight explicitly poses the two-pin span question. The paragraph after Equation Thirty-Seven names dimension three and leaves a complete proof open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "448c5f74acfb798a07ea4c9af549a20decf0bb9f1021c56d8df67464df2ce1be",
+  "repository": "lean4human/L4H-20261212-001900-1A58-RootedSpanningTreeSpanForTwoPinnedEdges",
+  "reviewer_operation": "site-review-pSj_0MRVPURrGy8vzJTojntVDYmKNwToZ4gsDI7aAig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Section Two, subsection One and Definition One for the weighted directed graph, arrow orientation and conditioned weights, then read Section Three, subsection One from its opening assumptions through the paragraph after Equation Thirty-Seven. The clauses account for the size threshold, reversible distinct pins, reachability after deletion, the rooted trees, all nine conditioned coordinates and the proposed exact dimension of their real span. The technical assumptions mentioned by the authors belong to the argument accompanying their numerical evidence. Their conjecture that these assumptions can be lifted motivates the general quantification within this two-pin case.",
+  "source_digest": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86",
+  "target_id": "proposition"
+}
