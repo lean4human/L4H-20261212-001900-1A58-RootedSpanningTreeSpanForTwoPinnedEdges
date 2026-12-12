@@ -24,6 +24,30 @@
           "value": "若所猜想的维数成立，有根生成树向量张成空间的维数便对图上的所有正速率赋值保持一致，包括稀疏有向图和速率公度的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Nine vertices are allowed. Pins may share an endpoint, rates may be commensurable, and the support may be sparse. A joint state with no admissible tree contributes a zero coordinate.",
+        "correspondence": {
+          "conclusion": "For every admissible input, the real span of the nine-coordinate vectors indexed by all vertices has dimension exactly three.",
+          "correspondence": "The positive support of the real rate matrix determines the digraph. The rooted parent map gives one outgoing tree arc per non-root vertex, pin states select the matching maps, and the product over non-root vertices is the original tree weight.",
+          "definitions": "Section Two, subsection One and Definition One specify orientation toward the root and conditioned sums of products of arc rates. Equation Twenty-Eight enumerates the nine choices obtained from the two pins.",
+          "hypotheses": "Quantification covers finite strongly connected directed positive-rate supports with at least nine vertices, two distinct reversible unordered edges, and strong connectivity after both directions of both pins are deleted.",
+          "reviewer": "site-review-pSj_0MRVPURrGy8vzJTojntVDYmKNwToZ4gsDI7aAig",
+          "scope": "This is the separate two-pin dimension question with the proposed technical restrictions lifted. The fixed source version gives numerical evidence and leaves a complete proof open.",
+          "source_statement": "Section Three, subsection One of the first arXiv version states the two-pin question immediately after Equation Twenty-Eight. Its opening sets the graph assumptions, and the paragraph following Equation Thirty-Seven proposes dimension three and discusses the technical assumptions."
+        },
+        "dependencies": "The target uses Mathlib for finite sums and products, reachability, unordered pairs, submodules and dimension. The correspondence uses the original paper definitions and the dimension question.",
+        "domains": "The vertex set is a finite type with at least nine elements. Rates are nonnegative reals on ordered pairs, and the vectors are real functions on the nine joint pin states.",
+        "evidence": {
+          "audit_sha256": "17cd9a8ad8b905b8d13f47cb4898fb35e478b968c1af376e326a8bc2e9f3fd59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "448c5f74acfb798a07ea4c9af549a20decf0bb9f1021c56d8df67464df2ce1be"
+        },
+        "nonvacuity": "A directed cycle on nine vertices, with two additional bidirectional chords from one vertex and unit arc rates, meets the hypotheses. Deleting the chords preserves the cycle, so rooted trees already exist in the coordinate with both pins absent.",
+        "preparer": "site-publication-33fbcf57a45f37341aea7ac5d999ac3a8e8ae0b7",
+        "reviewer": "site-review-pSj_0MRVPURrGy8vzJTojntVDYmKNwToZ4gsDI7aAig",
+        "source_sha256": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86",
+        "target_digest": "217ddc5771ada2a515d3064524f17b60ae163c063f7a00a80e3e9cb894e74f9d"
+      },
       "source": {
         "authors": [
           "Matteo Polettini",
@@ -37,7 +61,7 @@
         "revision": "33fbcf57a45f37341aea7ac5d999ac3a8e8ae0b7",
         "sha256": "ccd176029327ed6258235526fd270326ada3c4a536f02bb34fd760f59d002f86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "217ddc5771ada2a515d3064524f17b60ae163c063f7a00a80e3e9cb894e74f9d"
     }
   }
